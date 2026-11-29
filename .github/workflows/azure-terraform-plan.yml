@@ -30,6 +30,9 @@ on:
         required: true
       AZURE_SUBSCRIPTION_ID:
         required: true
+      TF_VAR_alert_email:
+        description: "Optional. Azure 8 needs this for the action group. Other projects omit it."
+        required: false
 
 permissions:
   id-token: write
@@ -48,6 +51,7 @@ jobs:
       ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
       ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
       ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      TF_VAR_alert_email: ${{ secrets.TF_VAR_alert_email }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7

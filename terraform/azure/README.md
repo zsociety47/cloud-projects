@@ -66,7 +66,7 @@ When a project that should call this pipeline has a resource group and a GitHub 
 2. Create the GitHub repository, then run `modules/github-oidc/scripts/oidc-ids.sh owner/name`.
 3. Add a `projects` entry in `pipeline-foundation/terraform.tfvars` (see `terraform.tfvars.example`). Use the resource group name that project already locked.
 4. Stop. Do not apply `pipeline-foundation` until Zeon types the go-ahead in chat.
-5. After that apply, pipe `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID` into that repo's secrets. Each project has its own client id. Do not print the values.
+5. After that apply, pipe `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID` into that repo's secrets. Each project has its own client id. Do not print the values. Azure 8 also needs `TF_VAR_alert_email` as a GitHub secret; the reusable plan and apply jobs pass it through when it is present. Do not put that address in git.
 6. Copy `examples/backend.tf.example` into that repo as `backend.tf`. Change only the blob `key`.
 7. Copy `examples/plan.yml` and `examples/apply.yml` into that repo's `.github/workflows/`. Do not set `environment:` on those callers.
 

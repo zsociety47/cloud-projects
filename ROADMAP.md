@@ -14,7 +14,7 @@ Azure projects 1 through 7 are built. Projects 1 through 6 each have a public wa
 - Azure Site Recovery counts Windows cores, not vCPUs. `c5.2xlarge` and the Azure appliance sizes showed 4 cores and failed. `c5.4xlarge` showed 8 and passed. Variant B (`vm-repl`) failed that check and never copied a disk.
 - Do not rebuild for recording. Do not invent a login to the migrated server.
 
-**Azure 7 — Terraform from GitHub to Azure** walkthrough recorded 26 November 2026. Loom URL pending. Click-through guide is live. Pipeline group recreated 26 November (`verify.sh` 12 PASS). Shared modules and the foundation root are in this hub; the walkthrough repo is separate.
+**Azure 7 — Terraform from GitHub to Azure** walkthrough recorded 26 November 2026. Loom URL pending. Click-through guide is live. Entra probe measured on pull request 7 (three Graph reads DENIED). Torn down 26 November evening: both pipeline groups `false`, Entra app count 0. Shared modules and the foundation root are in this hub; the walkthrough repo is separate. Do not destroy `rg-tfstate-zeon01`.
 
 **Azure 8 and 9** (cost dashboard, backup system) are started as repos. Do not push `main` on either until apply.yml is gated.
 
